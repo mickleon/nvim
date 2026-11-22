@@ -17,7 +17,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "lua", "typst", "html", "htmldjango", "xml", "markdown", "sml", "haskell" },
+  pattern = { "lua", "typst", "html", "htmldjango", "xml", "markdown", "sml", "haskell", "lisp" },
   callback = function()
     vim.opt_local.tabstop = 2
     vim.opt_local.shiftwidth = 2
@@ -59,6 +59,7 @@ vim.api.nvim_create_autocmd("FileType", {
 local repls = {
   sml = { cmd = "sml", load = 'use "%s";' },
   haskell = { cmd = "hugs", load = ":load %s\nmain" },
+  lisp = { cmd = "sbcl", load = '(load "%s")' },
 }
 
 vim.api.nvim_create_autocmd("FileType", {
