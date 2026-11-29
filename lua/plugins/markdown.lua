@@ -12,4 +12,17 @@ return {
       opts.linters_by_ft["markdown"] = {}
     end,
   },
+  { "iamcco/markdown-preview.nvim", enabled = false },
+  {
+    "brianhuster/live-preview.nvim",
+    cmd = "LivePreview",
+    keys = {
+      {
+        "<leader>cp",
+        "<cmd>LivePreview start<cr>",
+        ft = "markdown",
+        desc = "Markdown Preview",
+      },
+    },
+  },
 }
