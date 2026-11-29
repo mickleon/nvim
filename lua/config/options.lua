@@ -26,4 +26,6 @@ vim.opt.listchars = listchars_current
 
 vim.g.ai_cmp = false
 
+vim.g.mkdp_auto_close = 0
+
 vim.g.omni_sql_no_default_maps = 1

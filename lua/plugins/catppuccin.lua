@@ -3,6 +3,13 @@ return {
   lazy = true,
   name = "catppuccin",
   opts = {
+    custom_highlights = function(colors)
+      return {
+        RainbowDelimiterYellow = { fg = colors.yellow },
+        RainbowDelimiterBlue = { fg = colors.sky },
+        RainbowDelimiterViolet = { fg = colors.pink },
+      }
+    end,
     lsp_styles = {
       underlines = {
         errors = { "undercurl" },
