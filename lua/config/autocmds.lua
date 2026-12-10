@@ -60,6 +60,7 @@ local repls = {
   sml = { cmd = "sml", load = 'use "%s";' },
   haskell = { cmd = "hugs", load = ":load %s\nmain" },
   lisp = { cmd = "sbcl", load = '(load "%s")' },
+  ruby = { cmd = "irb", load = 'source ("%s")' },
 }
 
 vim.api.nvim_create_autocmd("FileType", {
