@@ -26,13 +26,28 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- Wrap
 
+local function enable_wrap()
+  vim.opt_local.wrap = true
+  vim.opt_local.linebreak = true
+end
+
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "markdown", "text", "tex", "typst", "sml" },
+  callback = enable_wrap,
+})
+
+local wrap_group = vim.api.nvim_create_augroup("wrap_extensionless", { clear = true })
+vim.api.nvim_create_autocmd("BufWinEnter", {
+  group = wrap_group,
   callback = function()
-    vim.opt_local.wrap = true
-    vim.opt_local.linebreak = true
+    local name = vim.api.nvim_buf_get_name(0)
+    if vim.bo.buftype == "" and vim.bo.filetype == "" and name ~= "" and vim.fn.fnamemodify(name, ":e") == "" then
+      enable_wrap()
+    end
   end,
 })
+-- The startup buffer may already be displayed when VeryLazy loads this file.
+vim.api.nvim_exec_autocmds("BufWinEnter", { group = wrap_group, buffer = 0 })
 
 -- Disable conceal im markdown
 
