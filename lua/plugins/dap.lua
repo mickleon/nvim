@@ -40,7 +40,8 @@ return {
   {
     "jay-babu/mason-nvim-dap.nvim",
     opts = {
-      ensure_installed = { "debugpy", "codelldb" },
+      ensure_installed = { "codelldb" },
+      automatic_installation = { exclude = { "chrome", "haskell", "js", "python" } },
     },
   },
 }
